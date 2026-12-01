@@ -1,4 +1,22 @@
-# Panghuli Studio community files
+<!-- studio-header:start -->
+<div align="center">
+
+<a href="https://github.com/panghuli-studio"><img src="https://avatars.githubusercontent.com/u/314172019?v=4" alt="Panghuli Studio" width="88" height="88"></a>
+
+# Panghuli Studio
+
+**Shared community files, sponsorship and repository README templates**
+
+<a href="#overview">Overview</a> · <a href="templates/readme/README.md">README templates</a> · <a href="https://github.com/panghuli-studio">Organization</a> · <a href="#support">Support</a>
+
+
+
+</div>
+<!-- studio-header:end -->
+
+<a id="overview"></a>
+
+## Overview
 
 This repository owns the public organization profile and shared contribution, issue, pull request, and security reporting guidance. Repository-specific instructions take precedence.
 
@@ -25,3 +43,22 @@ The `support` release remains available as a QR-only page and asset host. Origin
 The organization default applies to repositories without their own `.github/FUNDING.yml`. Repository-specific funding files override it. The personal account's default is maintained in `phenix3443/.github/.github/FUNDING.yml`; keep its links pointed to the same support page.
 
 Sponsor-button visibility is a separate repository setting. Run `python3 scripts/configure-sponsorship.py` to preview, then add `--apply` to enable it for active public non-fork repositories in both accounts that already resolve to the shared support URL. The script preserves other funding configurations and verifies each changed setting. Run it again after creating repositories; a parsed funding link alone does not prove the button is visible.
+
+## Repository README format
+
+The shared [README templates](templates/readme/README.md) define centered project headers and direct support buttons. Project-specific content stays in each repository. `scripts/render-readme.py` updates only the two marked shared blocks using the target repository’s `.github/readme.json`; pass `--check` to verify synchronization.
+
+<a id="support"></a>
+
+## Support
+
+<!-- studio-support:start -->
+<div align="center">
+
+<a href="https://github.com/sponsors/panghuli-studio"><img src="https://img.shields.io/badge/GitHub-Sponsors-30363d?style=for-the-badge&amp;logo=githubsponsors&amp;logoColor=EA4AAA" alt="GitHub Sponsors" height="28"></a>
+<a href="https://paypal.me/phenix3443"><img src="https://img.shields.io/badge/PayPal-00457C?style=for-the-badge&amp;logo=paypal&amp;logoColor=white" alt="PayPal" height="28"></a>
+<a href="https://panghuli-studio.github.io/.github/sponsor/?open=wechat"><img src="https://img.shields.io/badge/WeChat-07C160?style=for-the-badge&amp;logo=wechat&amp;logoColor=white" alt="WeChat Pay" height="28"></a>
+<a href="https://panghuli-studio.github.io/.github/sponsor/?open=alipay"><img src="https://img.shields.io/badge/Alipay-1677FF?style=for-the-badge&amp;logo=alipay&amp;logoColor=white" alt="Alipay" height="28"></a>
+
+</div>
+<!-- studio-support:end -->
