@@ -1,0 +1,44 @@
+import argparse
+import html
+import json
+from pathlib import Path
+from string import Template
+
+
+TEMPLATES = Path(__file__).resolve().parents[1] / "templates" / "readme"
+
+
+def replace_block(text, name, replacement):
+    start = f"<!-- studio-{name}:start -->"
+    end = f"<!-- studio-{name}:end -->"
+    if text.count(start) != 1 or text.count(end) != 1:
+        raise ValueError(f"Expected exactly one {name} block")
+    left = text.index(start)
+    right = text.index(end, left) + len(end)
+    return text[:left] + replacement.strip() + text[right:]
+
+
+def render(checkout, check):
+    config = json.loads((checkout / ".github" / "readme.json").read_text())
+    readme = checkout / config.get("readme", "README.md")
+    original = readme.read_text()
+    values = {key: html.escape(config[key], quote=True) for key in ("title", "description")}
+    values["logo"] = html.escape(config.get("logo", "https://avatars.githubusercontent.com/u/314172019?v=4"), quote=True)
+    values["navigation"] = " · ".join(f'<a href="{html.escape(url, quote=True)}">{html.escape(label)}</a>' for label, url in config["navigation"].items())
+    values["badges"] = "\n".join(f'<a href="{html.escape(b["url"], quote=True)}"><img src="{html.escape(b["image"], quote=True)}" alt="{html.escape(b["label"], quote=True)}"></a>' for b in config.get("badges", []))
+    updated = replace_block(original, "header", Template((TEMPLATES / "header.html").read_text()).substitute(values))
+    if not config.get("private", False):
+        updated = replace_block(updated, "support", (TEMPLATES / "support.html").read_text())
+    if check:
+        if updated != original:
+            raise SystemExit("README shared blocks are out of date")
+    else:
+        readme.write_text(updated)
+
+
+if __name__ == "__main__":
+    parser = argparse.ArgumentParser(description="Update shared README blocks while preserving project content.")
+    parser.add_argument("checkout", type=Path)
+    parser.add_argument("--check", action="store_true")
+    args = parser.parse_args()
+    render(args.checkout.resolve(), args.check)

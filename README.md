@@ -25,3 +25,7 @@ The `support` release remains available as a QR-only page and asset host. Origin
 The organization default applies to repositories without their own `.github/FUNDING.yml`. Repository-specific funding files override it. The personal account's default is maintained in `phenix3443/.github/.github/FUNDING.yml`; keep its links pointed to the same support page.
 
 Sponsor-button visibility is a separate repository setting. Run `python3 scripts/configure-sponsorship.py` to preview, then add `--apply` to enable it for active public non-fork repositories in both accounts that already resolve to the shared support URL. The script preserves other funding configurations and verifies each changed setting. Run it again after creating repositories; a parsed funding link alone does not prove the button is visible.
+
+## Repository README format
+
+The shared [README templates](templates/readme/README.md) define centered project headers and direct support buttons. Project-specific content stays in each repository. `scripts/render-readme.py` updates only the two marked shared blocks using the target repository’s `.github/readme.json`; pass `--check` to verify synchronization.

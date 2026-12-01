@@ -1,0 +1,31 @@
+# Repository README format
+
+README pages use the centered title, description, navigation and badge grouping seen in [LobeHub](https://github.com/lobehub/lobehub). Project text, screenshots, commands and license notices remain specific to each repository. The template consists of GitHub-supported Markdown, HTML links and Shields.io badges; it requires no frontend runtime. Use each project's own logo where available, otherwise the studio avatar.
+
+## Sections
+
+1. Shared header: logo, project title, one-line description, navigation, verified badges.
+2. Overview: scope, capabilities, screenshots and limitations.
+3. Quick start: existing installation and first-run instructions.
+4. Usage: project-specific features and workflows.
+5. Development: existing build, testing, architecture and deployment guidance.
+6. Documentation: links to detailed material.
+7. Contribution and license information, where applicable.
+8. Support: direct GitHub Sponsors, PayPal, WeChat and Alipay links for public studio projects.
+
+Omit sections without source material. Do not invent installation commands, maturity claims, license terms, screenshots or successful checks. Preserve existing heading anchors when moving sections. Forks keep their upstream authorship, documentation, licensing and funding links; studio links must clearly identify studio maintenance. Private/client documentation does not receive public fundraising buttons.
+
+## Maintenance
+
+Each adopted repository stores its title, description, navigation and badges in `.github/readme.json`. Content between `studio-header` and `studio-support` markers is rendered from this directory. All text outside those two marked blocks is edited in the project repository.
+
+From a checkout of this repository:
+
+```sh
+python3 scripts/render-readme.py /absolute/path/to/project
+python3 scripts/render-readme.py /absolute/path/to/project --check
+```
+
+The renderer updates only existing marked blocks and refuses missing or repeated markers. Run it on each adopted checkout after changing a shared template, review the diff and submit a PR. GitHub does not inherit README files or run embedded webpage scripts. Its Sponsor dialog remains controlled by GitHub; the README links open their payment destination directly.
+
+The payment destinations are shared with `docs/sponsor/config.js`. Update both when changing a recipient. QR codes remain release assets. Shared template changes never rewrite project content, permissions or repository visibility.
