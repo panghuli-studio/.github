@@ -21,6 +21,8 @@ GitHub can treat files named `readme.*` inside `.github/` as the repository home
 
 Each adopted repository stores its title, description, navigation and badges in `.github/studio-readme.json`. Content between `studio-header` and `studio-support` markers is rendered from this directory. All text outside those two marked blocks is edited in the project repository.
 
+Repositories whose policies reserve `.github/` for owner-approved guardrail changes can store the same metadata in root `studio-readme.json`, as in `superagent`. Keep exactly one configuration in each repository; duplicate or missing configurations are rejected. Both locations are included by `--all`.
+
 From a checkout of this repository:
 
 ```sh
