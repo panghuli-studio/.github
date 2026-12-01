@@ -18,3 +18,7 @@ Each repository documents its own setup, license, and release status. Archived r
 Start with the project's README. Use its Issues for reproducible bugs and feature proposals, and keep pull requests focused on one change. Shared guidance is in [CONTRIBUTING.md](https://github.com/panghuli-studio/.github/blob/main/CONTRIBUTING.md).
 
 For vulnerabilities, use the affected repository's private security reporting channel. See our [security policy](https://github.com/panghuli-studio/.github/blob/main/SECURITY.md).
+
+## Support
+
+Support development through [GitHub Sponsors](https://github.com/sponsors/panghuli-studio), or use [WeChat Pay and Alipay](https://github.com/panghuli-studio/.github/releases/tag/support).
