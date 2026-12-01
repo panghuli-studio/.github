@@ -21,4 +21,4 @@ For vulnerabilities, use the affected repository's private security reporting ch
 
 ## Support
 
-Support development through [GitHub Sponsors](https://github.com/sponsors/panghuli-studio), or use [WeChat Pay and Alipay](https://github.com/panghuli-studio/.github/releases/tag/support).
+Support development through [GitHub Sponsors](https://github.com/sponsors/panghuli-studio), or use [PayPal, WeChat Pay and Alipay](https://panghuli-studio.github.io/.github/sponsor/).
