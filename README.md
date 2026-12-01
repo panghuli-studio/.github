@@ -18,6 +18,8 @@ Update the declaration in a PR before changing the corresponding GitHub setting.
 
 ## Sponsorship maintenance
 
-Edit the `support` release description to update the shared support page. Replace or delete its `wechat.jpg` and `alipay.jpg` release assets to change or remove payment QR images. GitHub's image proxy and previously downloaded copies may retain images after removal. Do not add the images to Git history. Keep the release editable; do not enable immutable releases for these assets.
+The compact donation page is in `docs/sponsor/`, based on TipFrame 2.0.0; attribution and modifications are recorded in its `THIRD_PARTY_NOTICES.md`. Its configuration supplies GitHub Sponsors and PayPal links, plus WeChat and Alipay QR dialogs. GitHub Pages serves the `docs/` directory; `docs/.nojekyll` preserves the static files. Update `docs/sponsor/config.js` to change payment destinations. PayPal is https://paypal.me/phenix3443.
+
+The `support` release remains available as a QR-only page and asset host. Original images are `wechat.jpg` and `alipay.jpg`; square previews are `wechat-qr.png`, `alipay-qr.png`, and `github-sponsors-qr.png`. Preview images were generated with qrcode 1.5.4 and decoded again to verify that their destinations exactly match the originals or the GitHub Sponsors URL. When changing a payment QR, replace both its original and preview assets and verify the destination before publication. GitHub's image proxy and previously downloaded copies may retain images after removal. Do not add QR images or their payment payloads to Git history. Keep the release editable; do not enable immutable releases for these assets.
 
 The organization default applies to repositories without their own `.github/FUNDING.yml`. Repository-specific funding files override it. The personal account's default is maintained in `phenix3443/.github/.github/FUNDING.yml`; keep its links pointed to the same support page.

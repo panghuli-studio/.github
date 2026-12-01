@@ -1,0 +1,10 @@
+body.is-compact { padding: 1.5rem; background-image: none; }
+.page-shell { inline-size: min(36rem, 100%); }
+.payment-grid { display: flex; flex-wrap: wrap; gap: .75rem; }
+.payment-grid .payment-item { flex: 1 1 7rem; min-inline-size: 0; min-block-size: 5.75rem; padding: 1rem .75rem; }
+.size-sm .payment-label { font-size: .875rem; }
+.qr-modal__eyebrow, .qr-modal__hint, .qr-modal__caption, .qr-modal__bar { display: none; }
+.qr-modal__card { inline-size: min(23rem, 100%); }
+.qr-modal__image { aspect-ratio: 1; object-fit: contain; }
+.payment-button--github { color: var(--ink); }
+html[data-theme='dark'] .payment-button--github .payment-icon { filter: invert(1); }
