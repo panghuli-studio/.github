@@ -6,7 +6,7 @@ This repository owns the public organization profile and shared contribution, is
 - `CONTRIBUTING.md` and `SECURITY.md`: shared contribution and private vulnerability reporting guidance.
 - `.github/`: default Issue and PR templates, plus ownership of this repository.
 - `.github/FUNDING.yml`: default sponsor links for repositories without their own funding configuration.
-- [Support page](https://github.com/panghuli-studio/.github/releases/tag/support): GitHub Sponsors and payment QR codes, shared with `phenix3443` repositories. QR images are release assets, not tracked Git files.
+- [Support page](https://panghuli-studio.github.io/.github/sponsor/): GitHub Sponsors and payment QR codes, shared with `phenix3443` repositories. QR images are release assets, not tracked Git files.
 - `studio.json`: organization identity, public repository descriptions, and the free security baseline.
 - `.github/workflows/secret-scan.yml`: reusable gitleaks scan for pull requests and pushes; usage in [docs/secret-scan.md](docs/secret-scan.md).
 
