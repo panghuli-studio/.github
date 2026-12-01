@@ -40,5 +40,12 @@ if __name__ == "__main__":
     parser = argparse.ArgumentParser(description="Update shared README blocks while preserving project content.")
     parser.add_argument("checkout", type=Path)
     parser.add_argument("--check", action="store_true")
+    parser.add_argument("--all", action="store_true", help="Render adopted repositories directly inside checkout")
     args = parser.parse_args()
-    render(args.checkout.resolve(), args.check)
+    root = args.checkout.resolve()
+    targets = [p.parents[1] for p in sorted(root.glob("*/.github/readme.json"))] if args.all else [root]
+    if not targets:
+        raise SystemExit("No adopted README configurations found")
+    for target in targets:
+        render(target, args.check)
+        print(target.name, "checked" if args.check else "updated")

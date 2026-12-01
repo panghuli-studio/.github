@@ -24,9 +24,11 @@ From a checkout of this repository:
 ```sh
 python3 scripts/render-readme.py /absolute/path/to/project
 python3 scripts/render-readme.py /absolute/path/to/project --check
+python3 scripts/render-readme.py /absolute/path/to/checkouts --all
+python3 scripts/render-readme.py /absolute/path/to/checkouts --all --check
 ```
 
-The renderer updates only existing marked blocks and refuses missing or repeated markers. Run it on each adopted checkout after changing a shared template, review the diff and submit a PR. GitHub does not inherit README files or run embedded webpage scripts. Its Sponsor dialog remains controlled by GitHub; the README links open their payment destination directly.
+The renderer updates only existing marked blocks and refuses missing or repeated markers. `--all` updates every adopted repository directly under a common checkout directory in one command. After changing a shared template, run the renderer, review the diffs and submit PRs. GitHub does not inherit README files or run embedded webpage scripts. Its Sponsor dialog remains controlled by GitHub; the README links open their payment destination directly.
 
 WeChat and Alipay use the existing `?open=wechat` and `?open=alipay` entry points to display the QR dialog directly. Linking to a Release download URL would download an attachment rather than display a payment page.
 
