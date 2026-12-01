@@ -17,7 +17,9 @@ Omit sections without source material. Do not invent installation commands, matu
 
 ## Maintenance
 
-Each adopted repository stores its title, description, navigation and badges in `.github/readme.json`. Content between `studio-header` and `studio-support` markers is rendered from this directory. All text outside those two marked blocks is edited in the project repository.
+GitHub can treat files named `readme.*` inside `.github/` as the repository homepage README, regardless of their extension. The metadata filename must remain `studio-readme.json`.
+
+Each adopted repository stores its title, description, navigation and badges in `.github/studio-readme.json`. Content between `studio-header` and `studio-support` markers is rendered from this directory. All text outside those two marked blocks is edited in the project repository.
 
 From a checkout of this repository:
 

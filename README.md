@@ -46,7 +46,7 @@ Sponsor-button visibility is a separate repository setting. Run `python3 scripts
 
 ## Repository README format
 
-The shared [README templates](templates/readme/README.md) define centered project headers and direct support buttons. Project-specific content stays in each repository. `scripts/render-readme.py` updates only the two marked shared blocks using the target repository’s `.github/readme.json`; pass `--check` to verify synchronization.
+The shared [README templates](templates/readme/README.md) define centered project headers and direct support buttons. Project-specific content stays in each repository. `scripts/render-readme.py` updates only the two marked shared blocks using the target repository’s `.github/studio-readme.json`; pass `--check` to verify synchronization.
 
 <a id="support"></a>
 
