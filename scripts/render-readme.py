@@ -19,7 +19,7 @@ def replace_block(text, name, replacement):
 
 
 def render(checkout, check):
-    config = json.loads((checkout / ".github" / "readme.json").read_text())
+    config = json.loads((checkout / ".github" / "studio-readme.json").read_text())
     readme = checkout / config.get("readme", "README.md")
     original = readme.read_text()
     values = {key: html.escape(config[key], quote=True) for key in ("title", "description")}
@@ -43,7 +43,7 @@ if __name__ == "__main__":
     parser.add_argument("--all", action="store_true", help="Render adopted repositories directly inside checkout")
     args = parser.parse_args()
     root = args.checkout.resolve()
-    targets = [p.parents[1] for p in sorted(root.glob("*/.github/readme.json"))] if args.all else [root]
+    targets = [p.parents[1] for p in sorted(root.glob("*/.github/studio-readme.json"))] if args.all else [root]
     if not targets:
         raise SystemExit("No adopted README configurations found")
     for target in targets:
