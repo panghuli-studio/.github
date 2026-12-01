@@ -1,0 +1,169 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="color-scheme" content="light dark">
+  <meta name="description" content="通过 GitHub Sponsors、PayPal、微信或支付宝支持 Panghuli Studio。">
+  <meta name="robots" content="index,follow">
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="支持 Panghuli Studio">
+  <meta property="og:description" content="支持 Panghuli Studio。">
+  <meta property="og:image" content="./images/like.svg">
+  <meta property="og:url" content="">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="支持 Panghuli Studio">
+  <meta name="twitter:description" content="支持 Panghuli Studio。">
+  <meta name="twitter:image" content="./images/like.svg">
+  <title>支持 Panghuli Studio</title>
+  <link rel="canonical" href="https://panghuli-studio.github.io/.github/sponsor/">
+  <link rel="icon" href="./images/like.svg" type="image/svg+xml">
+  <link rel="apple-touch-icon" href="./images/like.svg">
+  <script>
+    (function () {
+      try {
+        var theme = localStorage.getItem('tipframe-theme');
+        if (theme) {
+          document.documentElement.dataset.theme = theme;
+        }
+      } catch (error) {
+      }
+    }());
+  </script>
+  <link rel="stylesheet" href="./donate.css">
+  <link rel="stylesheet" href="./compact.css">
+</head>
+
+<body class="is-compact size-sm">
+  <main class="page-shell page-shell--buttons">
+    <header class="site-header">
+      <a class="brand" href="./" data-i18n-aria-label="labels.brandHome">
+        <svg class="brand__mark" viewBox="0 0 512 512" aria-hidden="true">
+          <rect class="brand__tile" x="32" y="32" width="448" height="448" rx="144"></rect>
+          <path class="brand__heart" d="M256 396S96 305 96 180c0-54.1 43.9-98 98-98 27.2 0 48.4 11.2 62 30 13.6-18.8 34.8-30 62-30 54.1 0 98 43.9 98 98 0 125-160 216-160 216Z"></path>
+          <path class="brand__glint" d="M155 122c12.5-12.5 28.3-19.8 45.1-21"></path>
+        </svg>
+        <span>TipFrame</span>
+      </a>
+      <button class="theme-toggle" type="button" data-i18n-aria-label="labels.themeToggle" aria-pressed="false">
+        <span class="theme-toggle__icon" aria-hidden="true"></span>
+        <span class="theme-toggle__label">深色模式</span>
+      </button>
+    </header>
+
+    <section class="support-card" data-i18n-aria-label="labels.supportCard">
+      <div class="support-card__intro page-copy" data-i18n-aria-label="labels.supportDescription">
+        <p class="page-copy__eyebrow">TipFrame / Support</p>
+        <h1>如果这个项目帮到了你</h1>
+        <p>每一份支持，都让维护和改进得以继续。</p>
+      </div>
+
+      <div class="support-card__actions">
+        <div class="support-card__label">
+          <span aria-hidden="true"></span>
+          <p data-i18n="labels.selectMethod">选择一种方式</p>
+        </div>
+        <h1 class="sr-only">支持 Panghuli Studio</h1>
+        <section id="methods" class="payment-grid" role="group" data-i18n-aria-label="labels.paymentMethods">
+          <a class="payment-item payment-button--github" href="https://github.com/sponsors/panghuli-studio" target="_blank" rel="noreferrer noopener" aria-label="GitHub Sponsors" data-method="github">
+            <span class="payment-icon" aria-hidden="true"></span>
+            <span class="payment-label">GitHub</span>
+          </a>
+
+          <a class="payment-item payment-button--paypal" href="#" target="_blank" rel="noreferrer noopener" aria-label="PayPal 捐赠 / PayPal donate" data-method="paypal">
+            <span class="payment-icon" aria-hidden="true"></span>
+            <span class="payment-label">PayPal</span>
+          </a>
+
+          <button class="payment-item payment-item--button payment-button--alipay" type="button" data-method="alipay" aria-label="支付宝 / Alipay 二维码">
+            <span class="payment-icon" aria-hidden="true"></span>
+            <span class="payment-label">Alipay</span>
+          </button>
+
+          <button class="payment-item payment-item--button payment-button--wechat" type="button" data-method="wechat" aria-label="微信支付 / WeChat Pay 二维码">
+            <span class="payment-icon" aria-hidden="true"></span>
+            <span class="payment-label">WeChat</span>
+          </button>
+        </section>
+        <p class="payment-empty" role="status" aria-live="polite" hidden data-i18n="labels.noMethods">暂无可用支付方式</p>
+        <p class="support-card__footnote" data-i18n="labels.safePayment">安全跳转或扫码完成支付</p>
+      </div>
+    </section>
+
+    <button class="embed-builder-toggle" type="button" aria-expanded="false" aria-controls="embed-builder" data-i18n="labels.buildEmbedCode">生成嵌入代码</button>
+
+    <section class="embed-builder" id="embed-builder" data-i18n-aria-label="labels.embedBuilder" hidden>
+      <div class="embed-builder__header">
+        <p class="embed-builder__eyebrow">Embed</p>
+        <h2 data-i18n="labels.embedBuilder">生成嵌入代码</h2>
+      </div>
+      <div class="embed-builder__controls">
+        <label><span data-i18n="labels.theme">主题</span>
+          <select name="embed-theme">
+            <option value="light" data-i18n="labels.light">浅色</option>
+            <option value="dark" selected data-i18n="labels.dark">深色</option>
+          </select>
+        </label>
+        <label><span data-i18n="labels.mode">模式</span>
+          <select name="embed-type">
+            <option value="compact" data-i18n="labels.compact">紧凑</option>
+            <option value="full" data-i18n="labels.full">完整</option>
+            <option value="card" data-i18n="labels.card">卡片</option>
+          </select>
+        </label>
+        <label><span data-i18n="labels.style">样式</span>
+          <select name="embed-style">
+            <option value="glass" data-i18n="labels.glass">玻璃拟态</option>
+            <option value="minimal" selected data-i18n="labels.minimal">极简</option>
+            <option value="mono" data-i18n="labels.mono">黑白极简</option>
+          </select>
+        </label>
+        <label><span data-i18n="labels.size">尺寸</span>
+          <select name="embed-size">
+            <option value="sm" data-i18n="labels.small">小</option>
+            <option value="md" selected data-i18n="labels.medium">中</option>
+            <option value="lg" data-i18n="labels.large">大</option>
+          </select>
+        </label>
+      </div>
+      <fieldset class="embed-builder__methods">
+        <legend data-i18n="labels.paymentMethods">支付方式</legend>
+        <label><input type="checkbox" name="embed-methods" value="paypal" checked> PayPal</label>
+        <label><input type="checkbox" name="embed-methods" value="alipay" checked> Alipay</label>
+        <label><input type="checkbox" name="embed-methods" value="wechat" checked> WeChat</label>
+      </fieldset>
+      <textarea class="embed-builder__output" rows="5" readonly></textarea>
+      <button class="embed-builder__copy" type="button" data-i18n="labels.copy">复制代码</button>
+    </section>
+  </main>
+
+  <section class="qr-modal" aria-hidden="true" data-i18n-aria-label="labels.qrDialog">
+    <button class="qr-modal__backdrop" type="button" aria-label="关闭二维码" data-i18n-aria-label="labels.closeQr"></button>
+    <div class="qr-modal__card" role="dialog" aria-modal="true" aria-labelledby="qr-title" aria-describedby="qr-hint qr-caption">
+      <div class="qr-modal__bar">
+        <span class="qr-modal__handle"></span>
+      </div>
+      <div class="qr-modal__body">
+        <div>
+          <p class="qr-modal__eyebrow">扫码支持</p>
+          <h2 id="qr-title">二维码</h2>
+        </div>
+          <button class="qr-modal__close" type="button" data-i18n="labels.close" data-i18n-aria-label="labels.closeQr">关闭</button>
+      </div>
+      <p class="qr-modal__hint" id="qr-hint">长按可保存二维码<span class="qr-modal__loading" aria-hidden="true" data-i18n="labels.loading">，正在加载...</span></p>
+      <div class="qr-modal__skeleton" aria-hidden="true"></div>
+      <img class="qr-modal__image" alt="二维码" src="data:image/gif;base64,R0lGODlhAQABAAD/ACwAAAAAAQABAAACADs=" loading="lazy">
+      <p class="qr-modal__status" aria-live="polite"></p>
+      <p class="qr-modal__caption" id="qr-caption">点击空白处或按 Esc 键关闭</p>
+    </div>
+  </section>
+
+  <p class="sr-only" id="qr-live" role="status" aria-live="polite" aria-atomic="true"></p>
+
+  <script src="./version.js"></script>
+  <script src="./config.js"></script>
+  <script src="./donate.js" defer></script>
+</body>
+
+</html>

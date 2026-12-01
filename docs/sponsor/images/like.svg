@@ -1,0 +1,6 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512" role="img" aria-labelledby="title">
+  <title id="title">TipFrame</title>
+  <rect x="32" y="32" width="448" height="448" rx="144" fill="#0f172a"/>
+  <path d="M256 396S96 305 96 180c0-54.1 43.9-98 98-98 27.2 0 48.4 11.2 62 30 13.6-18.8 34.8-30 62-30 54.1 0 98 43.9 98 98 0 125-160 216-160 216Z" fill="#34d399"/>
+  <path d="M155 122c12.5-12.5 28.3-19.8 45.1-21" fill="none" stroke="#a7f3d0" stroke-linecap="round" stroke-width="18"/>
+</svg>
