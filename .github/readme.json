@@ -1,0 +1,11 @@
+{
+  "title": "Panghuli Studio",
+  "description": "Shared community files, sponsorship and repository README templates",
+  "navigation": {
+    "Overview": "#overview",
+    "README templates": "templates/readme/README.md",
+    "Organization": "https://github.com/panghuli-studio",
+    "Support": "#support"
+  },
+  "badges": []
+}
