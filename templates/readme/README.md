@@ -28,4 +28,6 @@ python3 scripts/render-readme.py /absolute/path/to/project --check
 
 The renderer updates only existing marked blocks and refuses missing or repeated markers. Run it on each adopted checkout after changing a shared template, review the diff and submit a PR. GitHub does not inherit README files or run embedded webpage scripts. Its Sponsor dialog remains controlled by GitHub; the README links open their payment destination directly.
 
+WeChat and Alipay use the existing `?open=wechat` and `?open=alipay` entry points to display the QR dialog directly. Linking to a Release download URL would download an attachment rather than display a payment page.
+
 The payment destinations are shared with `docs/sponsor/config.js`. Update both when changing a recipient. QR codes remain release assets. Shared template changes never rewrite project content, permissions or repository visibility.
