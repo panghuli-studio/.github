@@ -18,10 +18,12 @@ def graphql(query):
     return result["data"]
 
 
-def reconcile(apply):
-    for owner in ("panghuli-studio", "phenix3443"):
+def reconcile(apply, owners, include_private=False, include_forks=False):
+    for owner in owners:
         repos = gh("repo", "list", owner, "--limit", "1000", "--json", "name,isArchived,isPrivate,isFork")
-        repos = [r for r in repos if not (r["isArchived"] or r["isPrivate"] or r["isFork"])]
+        repos = [r for r in repos if not r["isArchived"]
+                 and (include_private or not r["isPrivate"])
+                 and (include_forks or not r["isFork"])]
         for offset in range(0, len(repos), 20):
             batch = repos[offset:offset + 20]
             fields = [f'r{i}:repository(owner:{json.dumps(owner)},name:{json.dumps(r["name"])}){{id hasSponsorshipsEnabled fundingLinks{{url}}}}' for i, r in enumerate(batch)]
@@ -42,6 +44,10 @@ def reconcile(apply):
 
 
 if __name__ == "__main__":
-    parser = argparse.ArgumentParser(description="Preview or enable sponsor buttons for public repositories using the shared funding link.")
+    parser = argparse.ArgumentParser(description="Preview or enable sponsor buttons for repositories using the shared funding link.")
     parser.add_argument("--apply", action="store_true")
-    reconcile(parser.parse_args().apply)
+    parser.add_argument("--owner", action="append", help="Limit to this owner; repeat for multiple owners. Defaults to panghuli-studio and phenix3443.")
+    parser.add_argument("--include-private", action="store_true")
+    parser.add_argument("--include-forks", action="store_true")
+    args = parser.parse_args()
+    reconcile(args.apply, args.owner or ("panghuli-studio", "phenix3443"), args.include_private, args.include_forks)
