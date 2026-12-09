@@ -1,6 +1,7 @@
 import argparse
 import html
 import json
+import re
 from pathlib import Path
 from string import Template
 
@@ -29,7 +30,10 @@ def render(checkout, check):
     values["logo"] = html.escape(config.get("logo", "https://avatars.githubusercontent.com/u/314172019?v=4"), quote=True)
     values["navigation"] = " · ".join(f'<a href="{html.escape(url, quote=True)}">{html.escape(label)}</a>' for label, url in config["navigation"].items())
     values["badges"] = "\n".join(f'<a href="{html.escape(b["url"], quote=True)}"><img src="{html.escape(b["image"], quote=True)}" alt="{html.escape(b["label"], quote=True)}"></a>' for b in config.get("badges", []))
-    updated = replace_block(original, "header", Template((TEMPLATES / "header.html").read_text()).substitute(values))
+    header = Template((TEMPLATES / "header.html").read_text()).substitute(values)
+    # An empty optional field leaves consecutive blank lines, which Prettier collapses and --check then reports.
+    header = re.sub(r"\n{3,}", "\n\n", header)
+    updated = replace_block(original, "header", header)
     if not config.get("private", False):
         updated = replace_block(updated, "support", (TEMPLATES / "support.html").read_text())
     if check:
