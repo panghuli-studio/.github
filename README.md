@@ -44,6 +44,10 @@ The organization default applies to repositories without their own `.github/FUND
 
 Sponsor-button visibility is a separate repository setting. Run `python3 scripts/configure-sponsorship.py` to preview, then add `--apply` to enable it for active public non-fork repositories in both accounts that already resolve to the shared support URL. The script preserves other funding configurations and verifies each changed setting. Run it again after creating repositories; a parsed funding link alone does not prove the button is visible. To include all active Panghuli Studio repositories, including private repositories and forks, preview with `python3 scripts/configure-sponsorship.py --owner panghuli-studio --include-private --include-forks`, then add `--apply`. Archived repositories remain excluded. Empty repository-specific funding files override the organization default and must be corrected before the button can display the shared support link.
 
+## Repository governance
+
+See [studio defaults, rollout and rollback](docs/governance.md).
+
 ## Release automation
 
 Use the [release review template](docs/release-review.md) to connect existing platform workflows to merged pull requests.

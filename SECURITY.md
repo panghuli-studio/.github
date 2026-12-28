@@ -13,3 +13,5 @@ If the private reporting option is unavailable, open an Issue asking the maintai
 Use the latest release where available and read each repository's release notes. Supported versions and backports are decided per project; this shared policy does not promise support for every historical version.
 
 If a credential has been exposed, revoke or rotate it with its provider. Removing it from a commit alone does not invalidate it.
+
+For release or supply-chain reports, include the artifact name, version and checksum when available. Keep private signing material out of reports.

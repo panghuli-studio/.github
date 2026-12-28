@@ -17,3 +17,5 @@ Keep each PR focused on one change. Explain the problem and resulting behavior, 
 Checks must pass before a change is merged. Maintainers may request changes or decline proposals that do not fit the project's scope. Release timing and support depend on the individual project.
 
 Be respectful, assume good intent, and keep discussion focused on the work.
+
+For shared changes, identify affected clients and the checks run on each. See [repository governance](https://github.com/panghuli-studio/.github/blob/main/docs/governance.md).
