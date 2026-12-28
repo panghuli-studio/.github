@@ -7,9 +7,7 @@
 
 **Shared community files, sponsorship and repository README templates**
 
-<a href="#overview">Overview</a> · <a href="templates/readme/README.md">README templates</a> · <a href="https://github.com/panghuli-studio">Organization</a> · <a href="#support">Support</a>
-
-
+<a href="#overview">Overview</a> · <a href="docs/governance.md">Governance</a> · <a href="workflow-templates">Workflow templates</a> · <a href="templates/readme/README.md">README templates</a> · <a href="https://github.com/panghuli-studio">Organization</a> · <a href="#support">Support</a>
 
 </div>
 <!-- studio-header:end -->
