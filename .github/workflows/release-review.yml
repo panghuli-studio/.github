@@ -6,16 +6,19 @@ on:
         description: JSON array of platform groups, workflow filenames and path prefixes
         required: true
         type: string
-      runner:
-        type: string
-        default: ubuntu-latest
 permissions:
   contents: read
   pull-requests: write
 jobs:
   review:
-    if: github.event_name == 'push' && github.ref_name == github.event.repository.default_branch
-    runs-on: ${{ inputs.runner }}
+    if: >-
+      github.event_name == 'push' && !github.event.deleted &&
+      github.ref == format('refs/heads/{0}', github.event.repository.default_branch)
+    runs-on: >-
+      ${{ github.repository_owner == 'panghuli-studio' &&
+          github.event.repository.visibility == 'private' &&
+          toJSON(github.event.repository.fork) == 'false' &&
+          vars.STUDIO_REVIEW_RUNNER || 'ubuntu-latest' }}
     timeout-minutes: 5
     concurrency: release-review-${{ github.repository }}-${{ github.sha }}
     steps:

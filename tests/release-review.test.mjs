@@ -42,3 +42,14 @@ test('reruns update only our own comment and invalid config fails closed',async(
   assert.equal((await check(files,{},[{...old,user:{login:'user'}}])).length,1)
   await assert.rejects(check(files,{},[],targets.replace('chrome-release.yml','../x.yml')))
 })
+
+test('only private studio repositories on default branch pushes can use the configured runner',()=>{
+  const policy = workflow.split('  review:')[1].split('    timeout-minutes:')[0]
+  assert.match(policy,/github.event_name == 'push' && !github.event.deleted &&/)
+  assert.ok(policy.includes("github.ref == format('refs/heads/{0}', github.event.repository.default_branch)"))
+  assert.ok(policy.replace(/\s+/g,' ').includes(
+    "github.repository_owner == 'panghuli-studio' && github.event.repository.visibility == 'private' && " +
+    "toJSON(github.event.repository.fork) == 'false' && vars.STUDIO_REVIEW_RUNNER || 'ubuntu-latest'"))
+  assert.doesNotMatch(workflow,/inputs\.runner|checkout@/)
+  assert.match(workflow,/permissions:\s+contents: read\s+pull-requests: write\s+jobs:/)
+})
