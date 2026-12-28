@@ -9,17 +9,17 @@ const targets = read('workflow-templates/release-review.yml').split('targets: |'
 async function check(files, props={}, comments=[], config=targets) {
   const writes = []
   const github = {
-    paginate: async (fn,params) => {assert.equal(params.per_page,100);return fn==='files'?files:comments},
-    rest:{pulls:{listFiles:'files'},issues:{listComments:'comments',
+    paginate: async (fn,params) => {assert.equal(params.per_page,100);return fn==='prs'?[pr]:fn==='files'?files:comments},
+    rest:{repos:{listPullRequestsAssociatedWithCommit:'prs'},pulls:{listFiles:'files'},issues:{listComments:'comments',
       createComment:p=>writes.push(p),updateComment:p=>writes.push(p)}}
   }
-  const pr = {merged:true,number:12,base:{ref:'main'},changed_files:files.length,...props}
+  const pr = {merged_at:"2026-12-28",number:12,base:{ref:'main'},changed_files:files.length,...props}
   await run({serverUrl:'https://github.com',repo:{owner:'a',repo:'b'},payload:{
-    repository:{default_branch:'main'},pull_request:pr}},github,{env:{TARGETS:config}})
+    repository:{default_branch:'main'},after:'abc'}},github,{env:{TARGETS:config}})
   return writes
 }
 test('only merged default branch PRs',async()=>{
-  assert.deepEqual(await check([],{merged:false}),[])
+  assert.deepEqual(await check([],{merged_at:null}),[])
   assert.deepEqual(await check([],{base:{ref:'other'}}),[])
   assert.doesNotMatch(workflow,/checkout@|secrets\.|github\.event\.pull_request\.title/)
 })
