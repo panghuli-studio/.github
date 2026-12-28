@@ -9,7 +9,7 @@ body:
     id: version
     attributes:
       label: Version and environment
-      description: Release or commit, operating system, and relevant runtime versions.
+      description: Release channel, version or commit, operating system and relevant runtime versions.
     validations:
       required: true
   - type: textarea

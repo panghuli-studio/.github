@@ -7,6 +7,8 @@ An independent software studio by [phenix3443](https://github.com/phenix3443), b
 | Project | What it does |
 | --- | --- |
 | [Agent Store](https://github.com/panghuli-studio/agent-store) | A web store and desktop client for skills, MCP servers, and model providers. |
+| [Google Fi Monitor](https://github.com/panghuli-studio/googleFi-monitor) | Usage tracking and notifications for Google Fi. |
+| [tmux Image Paste](https://github.com/panghuli-studio/tmux-image-paste) | Paste clipboard images into remote tmux sessions. |
 | [PPanel server](https://github.com/panghuli-studio/ppanel-server) | Backend services for the PPanel ecosystem. |
 | [PPanel frontend](https://github.com/panghuli-studio/ppanel-frontend) | Web interfaces for PPanel. |
 | [PPanel node](https://github.com/panghuli-studio/ppanel-node) | A PPanel node service based on Xray. |
