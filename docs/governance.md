@@ -5,7 +5,7 @@
 | Issues and pull requests | Organization defaults in .github. A local issue template directory replaces the inherited set. |
 | Contributions and security | CONTRIBUTING.md and SECURITY.md. Project policies take precedence. |
 | Public profile | profile/README.md. Only link public projects here. |
-| Automation | [Version proposals](release-please.md), [release review](release-review.md) and [secret scanning](secret-scan.md) use reusable workflows. Each repository opts in with a caller. |
+| Automation | The studio manages [version proposals](release-please.md) centrally. [Release review](release-review.md) and [secret scanning](secret-scan.md) use opt-in reusable workflows. |
 | Default branches | Organization rulesets select compatible repositories. Require a PR, block force pushes and deletion. Keep stricter project checks and review requirements. |
 | Credentials | Share only validated common settings with selected repositories. Keep signing material in protected project environments. Use short-lived workload identity where supported. |
 | Ownership and instructions | The sync tool preserves existing CODEOWNERS and updates only the marked section in AGENTS.md. |
@@ -22,6 +22,6 @@ Never copy secret values into this repository. Record variable names and access 
 ## Start or update a repository
 
 1. For a new project, use the private studio template. For an existing one, inventory local files and required check names first. A template is copied once. Review subsequent changes through project PRs.
-2. Use the [workflow starters](../workflow-templates) only for missing capabilities. Check existing jobs before adding another scanner. Use [release review](release-review.md) only with real release workflows. Pin privileged reusable workflows to reviewed commits.
+2. Use the [workflow starters](../workflow-templates) only for missing capabilities. Check existing jobs before adding another scanner. Use [release review](release-review.md) only for release workflows that still need a manual reminder. Pin privileged reusable workflows to reviewed commits.
 3. Keep staged checks short. Select local push tests by changed paths. Run affected browser tests during development and provide manual and pre-release regression on the release commit. Keep unique safety checks in PRs.
 4. Start with one representative repository. Measure both queue and execution time before starting another batch. Compare a documentation-only PR with a code change. Verify that failure in path selection blocks required checks and that older runs are superseded only when the new run covers the same risk.
