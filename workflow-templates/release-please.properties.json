@@ -1,5 +1,0 @@
-{
-  "name": "Panghuli Studio version proposals",
-  "description": "Open a reviewable Release Please PR after default branch merges. Requires the studio GitHub App, release-please-config.json and .release-please-manifest.json.",
-  "categories": ["Automation"]
-}

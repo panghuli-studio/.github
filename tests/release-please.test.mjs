@@ -4,7 +4,6 @@ import {test} from 'node:test'
 
 const read = path => readFileSync(new URL('../' + path, import.meta.url), 'utf8')
 const workflow = read('.github/workflows/release-please.yml')
-const starter = read('workflow-templates/release-please.yml')
 const [check, record] = workflow.split('script: |\n').slice(1).map(section =>
   new (async()=>{}).constructor('context','github','process','core',section.split('\n      - name:')[0]))
 const bot = 'example'
@@ -46,13 +45,12 @@ async function run(fn, opts={}) {
 }
 
 test('push on main only, scoped OIDC and no publication',()=>{
-  assert.match(starter,/branches: \[main\]/)
   assert.match(workflow,/github.repository_owner == 'panghuli-studio'/)
   assert.match(workflow,/github.ref == 'refs\/heads\/main'/)
   assert.match(workflow,/!github.event.repository.fork/)
   assert.match(workflow,/skip-github-release: true/)
   assert.match(workflow,/permission-contents: write\s+permission-pull-requests: write/)
-  assert.doesNotMatch(workflow+starter,/private-key:|checkout@|workflow_dispatch|repositories:|secrets\.|mergePullRequest|createRelease/)
+  assert.doesNotMatch(workflow,/private-key:|checkout@|workflow_dispatch|repositories:|secrets\.|mergePullRequest|createRelease/)
   for(const [,ref] of workflow.matchAll(/uses: .*@(\S+)/g)) assert.match(ref,/^[0-9a-f]{40}$/)
 })
 test('direct pushes, superseded merges and invalid boundaries',async()=>{
