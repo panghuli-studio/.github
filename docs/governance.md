@@ -5,7 +5,7 @@
 | Issues and pull requests | Organization defaults in .github. A local issue template directory replaces the inherited set. |
 | Contributions and security | CONTRIBUTING.md and SECURITY.md. Project policies take precedence. |
 | Public profile | profile/README.md. Only link public projects here. |
-| Automation | [Release review](release-review.md) and [secret scanning](secret-scan.md) use reusable workflows. Each repository opts in with a caller. |
+| Automation | [Version proposals](release-please.md), [release review](release-review.md) and [secret scanning](secret-scan.md) use reusable workflows. Each repository opts in with a caller. |
 | Default branches | Organization rulesets select compatible repositories. Require a PR, block force pushes and deletion. Keep stricter project checks and review requirements. |
 | Credentials | Share only validated common settings with selected repositories. Keep signing material in protected project environments. Use short-lived workload identity where supported. |
 | Ownership and instructions | The sync tool preserves existing CODEOWNERS and updates only the marked section in AGENTS.md. |
