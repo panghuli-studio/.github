@@ -1,0 +1,5 @@
+{
+  "name": "Panghuli Studio release review",
+  "description": "Ask about platform version bumps after merging into the default branch. Configure paths and existing release workflows before merging.",
+  "categories": ["Automation"]
+}

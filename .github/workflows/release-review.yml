@@ -1,0 +1,60 @@
+name: Review release impact
+on:
+  workflow_call:
+    inputs:
+      targets:
+        description: JSON array of platform groups, workflow filenames and path prefixes
+        required: true
+        type: string
+      runner:
+        type: string
+        default: ubuntu-latest
+permissions:
+  pull-requests: write
+jobs:
+  review:
+    if: github.event_name == 'pull_request_target' && github.event.pull_request.merged == true
+    runs-on: ${{ inputs.runner }}
+    timeout-minutes: 5
+    concurrency: release-review-${{ github.repository }}-${{ github.event.pull_request.number }}
+    steps:
+      - uses: actions/github-script@3a2844b7e9c422d3c10d287c895573f7108da1b3 # v9.0.0
+        env:
+          TARGETS: ${{ inputs.targets }}
+        with:
+          script: |
+            const pr = context.payload.pull_request
+            if (!pr?.merged || pr.base.ref !== context.payload.repository.default_branch) return
+            const targets = JSON.parse(process.env.TARGETS)
+            const platforms = ['Chrome', 'iOS', 'Android', 'Linux', 'macOS', 'Windows']
+            if (!Array.isArray(targets) || !targets.length) throw Error('Missing release targets')
+            for (const {platforms: names, workflow, paths} of targets) {
+              if (!Array.isArray(names) || !names.length || names.some(n => !platforms.includes(n)) ||
+                  typeof workflow !== 'string' || !/^[\w.-]+\.ya?ml$/.test(workflow) ||
+                  !Array.isArray(paths) || !paths.length || paths.some(p => typeof p !== 'string' || !p))
+                throw Error('Invalid release target')
+            }
+            const repo = context.repo
+            const args = {...repo, pull_number: pr.number, per_page: 100}
+            const files = await github.paginate(github.rest.pulls.listFiles, args)
+            const incomplete = !files.length || files.length >= 3000 || files.length < pr.changed_files
+            const paths = files.flatMap(f => [f.filename, f.previous_filename].filter(Boolean))
+            const matches = targets.filter(t => incomplete || paths.some(p =>
+              p === '.github/workflows/' + t.workflow ||
+              t.paths.some(rule => rule === '*' || (rule.endsWith('/') ? p.startsWith(rule) : p === rule))))
+            const marker = '<!-- studio-release-review:v1 -->'
+            const lines = [marker, '### Release review']
+            if (incomplete) lines.push('Incomplete file list. Review every configured target.')
+            lines.push(matches.length ? 'Should we bump the version for these potentially affected platforms?' :
+              'No configured release path matched. Does this merge still need a version bump?')
+            for (const t of matches.length ? matches : targets) {
+              const url = context.serverUrl + '/' + repo.owner + '/' + repo.repo + '/actions/workflows/' + t.workflow
+              lines.push('- [' + t.platforms.join(' / ') + '](' + url + ')')
+            }
+            lines.push('', 'Check existing releases before starting another run. This reminder does not publish anything.')
+            const body = lines.join('\n')
+            const issue = {...repo, issue_number: pr.number}
+            const comments = await github.paginate(github.rest.issues.listComments, {...issue, per_page: 100})
+            const old = comments.find(c => c.user.login === 'github-actions[bot]' && c.body?.startsWith(marker))
+            if (!old) await github.rest.issues.createComment({...issue, body})
+            else if (old.body !== body) await github.rest.issues.updateComment({...repo, comment_id: old.id, body})

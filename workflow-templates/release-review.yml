@@ -1,0 +1,20 @@
+name: Release review
+on:
+  pull_request_target:
+    types: [closed]
+    branches: [$default-branch]
+permissions:
+  pull-requests: write
+jobs:
+  review:
+    if: github.event.pull_request.merged == true
+    uses: panghuli-studio/.github/.github/workflows/release-review.yml@main
+    with:
+      # Keep only supported targets and set each existing workflow filename.
+      targets: |
+        [
+          {"platforms":["Chrome"],"workflow":"chrome-release.yml","paths":["extension/","shared/"]},
+          {"platforms":["iOS"],"workflow":"ios-release.yml","paths":["mobile/","shared/"]},
+          {"platforms":["Android"],"workflow":"android-release.yml","paths":["mobile/","shared/"]},
+          {"platforms":["Linux","macOS","Windows"],"workflow":"desktop.yml","paths":["desktop/","shared/"]}
+        ]
