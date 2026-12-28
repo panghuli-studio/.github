@@ -3,6 +3,8 @@
   "description": "Shared community files, sponsorship and repository README templates",
   "navigation": {
     "Overview": "#overview",
+    "Governance": "docs/governance.md",
+    "Workflow templates": "workflow-templates",
     "README templates": "templates/readme/README.md",
     "Organization": "https://github.com/panghuli-studio",
     "Support": "#support"

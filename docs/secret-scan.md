@@ -4,7 +4,7 @@
 
 ## Calling it
 
-Add this file to a repository as `.github/workflows/secret-scan.yml`:
+Check existing CI for a secret scan first. To add one, select **Panghuli Studio secret scan** under Actions → New workflow, or save this example for a repository with a main branch as `.github/workflows/secret-scan.yml`:
 
 ```yaml
 name: Secret scan
@@ -19,7 +19,7 @@ jobs:
     uses: panghuli-studio/.github/.github/workflows/secret-scan.yml@main
 ```
 
-`@main` follows gitleaks upgrades made here; use a commit hash instead to control when a repository takes them. The job runs on the organization's self-hosted runner, which serves private repositories only. Pass `with: runs-on: <label>` to use another runner.
+`@main` follows gitleaks upgrades made here; use a commit hash instead to control when a repository takes them. The default is GitHub-hosted Ubuntu. Public pull requests must run on isolated hosted runners. A trusted private caller may pass a Linux x64 label through the `runs-on` input. Confirm that the label is available to the repository first.
 
 ## What is scanned
 
